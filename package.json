@@ -1,0 +1,21 @@
+{
+  "name": "uadetect",
+  "version": "1.0.0",
+  "description": "A Node.js server that detects and logs user agents from incoming requests",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "user-agent",
+    "server"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
