@@ -70,3 +70,67 @@ You can test the server by:
 ## Stopping the Server
 
 Press `Ctrl+C` to gracefully shut down the server.
+
+## Deployment
+
+### Deploy to Vercel
+
+This project is configured for easy deployment to Vercel using serverless functions.
+
+#### Prerequisites
+
+1. Install Vercel CLI:
+
+   ```bash
+   npm install -g vercel
+   ```
+
+2. Login to Vercel:
+   ```bash
+   vercel login
+   ```
+
+#### Deploy
+
+1. **Deploy to production:**
+
+   ```bash
+   npm run deploy
+   ```
+
+   Or use Vercel CLI directly:
+
+   ```bash
+   vercel --prod
+   ```
+
+2. **Test locally with Vercel:**
+   ```bash
+   npm run vercel-dev
+   ```
+
+#### Vercel Configuration
+
+The project includes:
+
+- `vercel.json` - Vercel configuration for routing and serverless functions
+- `api/` directory - Contains serverless functions for each endpoint:
+  - `api/index.js` - Root endpoint (/)
+  - `api/health.js` - Health check (/health)
+  - `api/catch-all.js` - Catch-all for other routes
+
+#### Live Endpoints
+
+Once deployed, your endpoints will be available at:
+
+- `https://your-project.vercel.app/` - Root endpoint
+- `https://your-project.vercel.app/health` - Health check
+- `https://your-project.vercel.app/any-path` - Catch-all endpoint
+
+All endpoints will log user agent information to the Vercel function logs, which you can view in the Vercel dashboard.
+
+### Build Scripts
+
+- `npm run build` - Build production bundle with webpack
+- `npm run build:dev` - Build development bundle
+- `npm run clean` - Clean dist directory

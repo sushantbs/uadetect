@@ -8,7 +8,9 @@
     "dev": "node server.js",
     "build": "webpack --mode production",
     "build:dev": "webpack --mode development",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "vercel-dev": "vercel dev",
+    "deploy": "vercel --prod"
   },
   "keywords": [
     "node",
